@@ -1,0 +1,158 @@
+{
+	"doctype": "DocType",
+	"name": "NFC Profile",
+	"module": "NFC Management",
+	"autoname": "format:NFC-{#####}",
+	"naming_rule": "Expression (old style)",
+	"title_field": "name1",
+	"allow_rename": 1,
+	"allow_bulk_edit": 1,
+	"engine": "InnoDB",
+	"sort_field": "creation",
+	"sort_order": "DESC",
+	"field_order": [
+		"nfc_profile_section",
+		"name1",
+		"designation",
+		"email",
+		"mobile_number",
+		"portfolio",
+		"address",
+		"column_break_ihgp",
+		"company_name",
+		"phone_number",
+		"website",
+		"instagram",
+		"facebook",
+		"linkedin",
+		"youtube",
+		"google_maps",
+		"column_break_awnq",
+		"profile_photo",
+		"nfc_settinfs_section",
+		"nfc_profile_status"
+	],
+	"fields": [
+		{
+			"label": "NFC Profile",
+			"fieldtype": "Section Break",
+			"fieldname": "nfc_profile_section"
+		},
+		{
+			"label": "Name",
+			"fieldtype": "Data",
+			"fieldname": "name1"
+		},
+		{
+			"label": "Designation",
+			"fieldtype": "Data",
+			"fieldname": "designation"
+		},
+		{
+			"label": "Email",
+			"fieldtype": "Data",
+			"fieldname": "email",
+			"options": "Email"
+		},
+		{
+			"label": "Mobile Number",
+			"fieldtype": "Data",
+			"fieldname": "mobile_number",
+			"options": "Phone"
+		},
+		{
+			"label": "Portfolio",
+			"fieldtype": "Data",
+			"fieldname": "portfolio"
+		},
+		{
+			"label": "Address",
+			"fieldtype": "Long Text",
+			"fieldname": "address"
+		},
+		{
+			"fieldtype": "Column Break",
+			"fieldname": "column_break_ihgp"
+		},
+		{
+			"label": "Company Name",
+			"fieldtype": "Data",
+			"fieldname": "company_name",
+			"default": "Avera Iot Electronics LLC"
+		},
+		{
+			"label": "Phone Number",
+			"fieldtype": "Data",
+			"fieldname": "phone_number"
+		},
+		{
+			"label": "website",
+			"fieldtype": "Data",
+			"fieldname": "website",
+			"options": "URL",
+			"default": "https://avera-iot.com/"
+		},
+		{
+			"label": "Instagram",
+			"fieldtype": "Data",
+			"fieldname": "instagram"
+		},
+		{
+			"label": "Facebook",
+			"fieldtype": "Data",
+			"fieldname": "facebook",
+			"options": "URL"
+		},
+		{
+			"label": "Linkedin",
+			"fieldtype": "Data",
+			"fieldname": "linkedin"
+		},
+		{
+			"label": "Youtube",
+			"fieldtype": "Data",
+			"fieldname": "youtube",
+			"options": "URL"
+		},
+		{
+			"label": "Google Maps",
+			"fieldtype": "Data",
+			"fieldname": "google_maps"
+		},
+		{
+			"fieldtype": "Column Break",
+			"fieldname": "column_break_awnq"
+		},
+		{
+			"label": "Profile Photo",
+			"fieldtype": "Attach Image",
+			"fieldname": "profile_photo"
+		},
+		{
+			"label": "NFC settings",
+			"fieldtype": "Section Break",
+			"fieldname": "nfc_settinfs_section"
+		},
+		{
+			"label": "NFC Profile Status",
+			"fieldtype": "Select",
+			"fieldname": "nfc_profile_status",
+			"options": "On\nOff",
+			"default": "On"
+		}
+	],
+	"permissions": [
+		{
+			"role": "System Manager",
+			"read": 1,
+			"write": 1,
+			"create": 1,
+			"delete": 1,
+			"report": 1,
+			"export": 1,
+			"share": 1,
+			"print": 1,
+			"email": 1
+		}
+	]
+}

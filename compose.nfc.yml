@@ -1,0 +1,12 @@
+x-nfc-image: &nfc-image
+  image: custom-frappe-v16-crm-nfc:local
+
+services:
+  backend: *nfc-image
+  configurator: *nfc-image
+  create-site: *nfc-image
+  frontend: *nfc-image
+  queue-long: *nfc-image
+  queue-short: *nfc-image
+  scheduler: *nfc-image
+  websocket: *nfc-image
