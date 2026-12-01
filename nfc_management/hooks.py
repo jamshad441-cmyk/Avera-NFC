@@ -5,6 +5,8 @@ app_description = "Secure public API for ERPNext NFC profiles"
 app_email = "admin@example.com"
 app_license = "mit"
 
+doctype_js = {"Employee": "public/js/employee.js"}
+
 # Apps
 # ------------------
 
