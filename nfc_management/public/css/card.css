@@ -1,0 +1,23 @@
+:root { color-scheme: light; font-family: system-ui, sans-serif; color: #17293b; background: #edf3f8; }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 1rem; }
+.card { max-width: 34rem; margin: 1.5rem auto; background: white; border-radius: 1.25rem; overflow: hidden; box-shadow: 0 12px 36px #17416f20; }
+header { padding: 2rem 1rem; text-align: center; background: #17416f; color: white; }
+header img { border-radius: 50%; object-fit: cover; border: 3px solid white; }
+h1 { margin: .5rem 0; font-size: 1.85rem; }
+header p { margin: .25rem 0; }
+section { padding: 1.25rem; }
+.actions, nav { display: flex; flex-wrap: wrap; gap: .65rem; }
+nav { margin-top: 1rem; }
+a, button { color: #17416f; }
+button, .actions a { border: 0; border-radius: .55rem; padding: .65rem .85rem; background: #17416f; color: white; font: inherit; text-decoration: none; cursor: pointer; }
+button:disabled { opacity: .6; cursor: wait; }
+.actions .whatsapp { display: inline-flex; align-items: center; gap: .4rem; background: #116848; }
+.exchange { border-top: 1px solid #dbe5ef; }
+h2 { font-size: 1.25rem; margin: 0 0 1rem; }
+form, label { display: grid; gap: .4rem; }
+form { gap: .8rem; }
+input, textarea { width: 100%; padding: .55rem; font: inherit; border: 1px solid #9fb0c2; border-radius: .4rem; }
+.consent { display: flex; align-items: flex-start; }
+.consent input { width: auto; }
+#exchange-status:empty { display: none; }

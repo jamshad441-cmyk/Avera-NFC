@@ -5,7 +5,14 @@ app_description = "Secure public API for ERPNext NFC profiles"
 app_email = "admin@example.com"
 app_license = "mit"
 
-doctype_js = {"Employee": "public/js/employee.js"}
+doctype_js = {
+	"Employee": "public/js/employee.js",
+	"NFC Profile": "public/js/nfc_profile.js",
+}
+
+website_route_rules = [
+	{"from_route": "/card/<profile_id>", "to_route": "nfc_card"},
+]
 
 # Apps
 # ------------------

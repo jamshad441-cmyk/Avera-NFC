@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="robots" content="noindex">
+	<title>{{ title | e }} · Digital Business Card</title>
+	<link rel="stylesheet" href="/assets/nfc_management/css/card.css">
+	<script src="/assets/nfc_management/js/card.js" defer></script>
+</head>
+<body>
+	<main class="card" id="nfc-card" data-name="{{ title | e }}" data-profile="{{ card.name | e }}"
+		data-company="{{ (card.company_name or '') | e }}" data-title="{{ (card.designation or '') | e }}"
+		data-email="{{ (card.email or '') | e }}" data-phone="{{ phone | e }}">
+		<header>
+			{% if photo %}<img src="{{ photo | e }}" alt="" width="100" height="100">{% endif %}
+			<h1>{{ title | e }}</h1>
+			{% if card.designation %}<p>{{ card.designation | e }}</p>{% endif %}
+			{% if card.company_name %}<p>{{ card.company_name | e }}</p>{% endif %}
+		</header>
+		<section aria-label="Contact details">
+			<div class="actions">
+				{% if phone %}<a href="tel:{{ phone | e }}">Call</a>{% endif %}
+				{% if card.email %}<a href="mailto:{{ card.email | e }}">Email</a>{% endif %}
+				{% if whatsapp %}
+				<a class="whatsapp" href="https://wa.me/{{ whatsapp | e }}">
+					<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+						<path d="M20.5 11.8a8.5 8.5 0 0 1-12.3 7.6L4 20.5l1.2-4.1a8.5 8.5 0 1 1 15.3-4.6Z"/>
+						<path d="M9.2 8.2c.4 2.9 2.5 5 5.4 5.5m-5.4-5.5 1.3-.6 1.1 1.8-.8 1m3.8 3.3.6-1.3-1.8-1.1-1 .8"/>
+					</svg>
+					WhatsApp
+				</a>
+				{% endif %}
+				<button type="button" id="save-contact">Save Contact</button>
+			</div>
+			{% if links %}
+			<nav aria-label="Profile links">
+				{% for label, url in links %}<a href="{{ url | e }}">{{ label }}</a>{% endfor %}
+			</nav>
+			{% endif %}
+		</section>
+		{% if contact_exchange %}
+		<section class="exchange">
+			<h2>Share Your Contact</h2>
+			<form id="contact-exchange" method="post" data-csrf="{{ (csrf_token or '') | e }}">
+				<label>Full name <input name="full_name" autocomplete="name" maxlength="100" required></label>
+				<label>Email <input name="email" type="email" autocomplete="email" maxlength="255" required></label>
+				<label>Phone <input name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
+				<label>Company <input name="company_name" autocomplete="organization" maxlength="150"></label>
+				<label>Message <textarea name="message" maxlength="1000"></textarea></label>
+				<label class="consent"><input type="checkbox" required> I agree to share these details so you can contact me.</label>
+				<button type="submit" disabled>Share Contact</button>
+				<p role="status" id="exchange-status"></p>
+			</form>
+		</section>
+		{% endif %}
+	</main>
+</body>
+</html>

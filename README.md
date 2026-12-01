@@ -34,8 +34,13 @@ bench --site <site-name> install-app nfc_management
 
 On Frappe Cloud, add the branch as a custom app on the Version 16 private
 bench, deploy the bench update, then install NFC Management on the site.
-The separately hosted card frontend uses its server-side `ERPNEXT_URL` setting.
-Contact exchange requires Frappe CRM and an enabled CRM user for the profile.
+On a saved NFC Profile, use **Open Card** or **Copy Link**. The public card
+is hosted on this ERPNext site at `/card/<profile-id>`. Program the full HTTPS
+link into the NFC tag or use it in a QR code.
+
+Enter the mobile number with its international country code for WhatsApp.
+Contact exchange requires Frappe CRM and an enabled CRM user whose email
+matches the profile email.
 
 ### Contributing
 
